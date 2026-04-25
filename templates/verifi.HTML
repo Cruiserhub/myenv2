@@ -1,0 +1,30 @@
+<Doctype html>
+<html land="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>лучший сайт на свете</title>
+</head>
+<body>
+    {% if error_list %}
+    <h2>Обнаружены ошибки</h2> 
+    <ul>
+    {%for i in error_list%}
+    <li>{{ i }}</li>
+    {%endfor%}
+    </ul>
+    <a href="/">Попробуй ещё раз</a>
+    {%else%}
+    <h1>Ваше имя </h1>
+    <form action="/verifi">
+    <p>{{ name }}</p>
+    <h2>Ваша почта</h2>
+    <p>{{ email }}</p>
+    <h3>Ваш возраст</h3>
+    <p>{{ age }}</p>
+    <h4>Ваш пароль</h4>
+    <p>{{ password }}</p>
+    <a href="/">Назад</a>
+    {%endif%}
+</body>
+</html>
